@@ -1,0 +1,27 @@
+# Dependencies & builds
+node_modules/
+promo-video/node_modules/
+promo-video/out/
+dist/
+dist-renderer/
+vendor/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# Private user data & runtime caches (keep only sanitized example)
+data/*
+!data/profile.example.json
+data/generated/
+data/lancedb/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

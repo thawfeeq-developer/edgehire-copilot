@@ -1,0 +1,121 @@
+{
+  "name": "edgehire-copilot",
+  "version": "1.0.0",
+  "description": "EdgeHire Copilot — Privacy-First Local AI Job Workspace, Multi-Portal Browser & On-Prem Vector RAG Assistant",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build:css": "tailwindcss -i src/renderer/tailwind.input.css -o src/renderer/tailwind.css --minify",
+    "build:ui": "vite build",
+    "dev:ui": "vite",
+    "verify:bundle": "node scripts/verify_bundle.js",
+    "eval": "node src/ai/evalRunner.js",
+    "eval:live": "node src/ai/evalRunner.js --live",
+    "test": "node tests/verify_core.js",
+    "test:e2e": "node tests/verify_e2e.js",
+    "check": "npm run build:ui && npm run verify:bundle && npm test && npm run test:e2e",
+    "build:win": "npm run build:ui && npm run verify:bundle && electron-builder --win nsis"
+  },
+  "keywords": [
+    "electron",
+    "ollama",
+    "local-ai",
+    "rag",
+    "vector-search",
+    "circuit-breaker",
+    "career-copilot"
+  ],
+  "author": "Mohamed Thawfeeq M",
+  "license": "MIT",
+  "build": {
+    "appId": "com.mthawfeeq.edgehire-copilot",
+    "productName": "EdgeHire Copilot",
+    "icon": "build/icon.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/@lancedb/**",
+      "node_modules/onnxruntime-node/**",
+      "node_modules/kokoro-js/**",
+      "node_modules/@huggingface/transformers/**",
+      "node_modules/@img/**"
+    ],
+    "files": [
+      "src/**/*",
+      "dist-renderer/**/*",
+      "build/icon.*",
+      "data/profile.example.json",
+      "data/profile.json",
+      "data/applications.json",
+      "data/jobs.json",
+      "package.json",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": ".env",
+        "to": ".env"
+      },
+      {
+        "from": "vendor/whisper",
+        "to": "vendor/whisper",
+        "filter": [
+          "ggml-base.en.bin",
+          "Release/whisper-cli.exe",
+          "Release/*.dll"
+        ]
+      },
+      {
+        "from": "build",
+        "to": "build",
+        "filter": [
+          "icon.ico",
+          "icon.png"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "@formkit/auto-animate": "^0.11.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "lucide": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.42.1",
+    "@radix-ui/react-dialog": "^1.3.6",
+    "@radix-ui/react-tabs": "^1.2.6",
+    "@radix-ui/react-tooltip": "^1.5.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "framer-motion": "^15.0.3",
+    "kokoro-js": "^1.2.1",
+    "lucide-react": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

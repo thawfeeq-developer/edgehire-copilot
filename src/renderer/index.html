@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdgeHire Copilot</title>
+  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- LEFT ANTIGRAVITY NAVIGATION RAIL -->
+<aside class="left-rail" id="leftRail">
+  <div class="rail-top">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="../../build/icon.png" alt="EdgeHire" style="width:20px;height:20px;border-radius:4px;display:block;">
+      </div>
+      <span>EdgeHire</span>
+    </div>
+    <button class="icon-btn" onclick="toggleLeftRail()" title="Collapse Sidebar" style="padding:3px 6px;border:none;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+  </div>
+
+  <div class="rail-cta-wrap">
+    <button class="rail-flat-btn" onclick="switchPage('portals');triggerJobDiscovery('Find today companies to apply in UAE and Remote')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>Find Today's Jobs</span>
+    </button>
+    <button class="rail-flat-btn" id="morningMissionBtn" onclick="switchPage('portals');runMorningMission()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      <span>Morning Mission</span>
+    </button>
+  </div>
+
+  <div class="rail-scroll">
+    <div class="rail-group">
+      <div class="rail-label">Daily Flow</div>
+      <button class="nav-tab active" id="nav-portals" onclick="switchPage('portals')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        <span>Work Desk</span>
+      </button>
+      <button class="nav-tab" id="nav-saved" onclick="switchPage('saved')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Saved Jobs</span>
+        <span class="queue-count-pill" id="scannedQueueBadge">0</span>
+      </button>
+      <button class="nav-tab" id="nav-digest" onclick="switchPage('digest')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Applied &amp; HR CRM</span>
+      </button>
+      <button class="nav-tab" id="nav-interview" onclick="switchPage('interview')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span>Mock Interview</span>
+      </button>
+    </div>
+
+    <div class="rail-group">
+      <div class="rail-label">Profile &amp; RAG</div>
+      <button class="nav-tab" id="nav-resume" onclick="switchPage('resume')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Resume Studio</span>
+      </button>
+      <button class="nav-tab" id="nav-rag" onclick="switchPage('rag')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <span>RAG Vectors</span>
+      </button>
+    </div>
+
+    <div class="rail-group">
+      <div class="rail-label">Job Portals</div>
+      <button class="portal-tab active" data-portal="linkedin" onclick="openPortalFromRail('linkedin')"><span>LinkedIn</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="naukrigulf" onclick="openPortalFromRail('naukrigulf')"><span>Naukrigulf</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="indeed" onclick="openPortalFromRail('indeed')"><span>Indeed UAE</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="naukri" onclick="openPortalFromRail('naukri')"><span>Naukri</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="bayt" onclick="openPortalFromRail('bayt')"><span>Bayt</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="gmail" onclick="openPortalFromRail('gmail')"><span>Gmail</span><span class="dot"></span></button>
+      <button class="portal-tab" data-portal="custom" onclick="openPortalFromRail('custom')"><span>Apply / Custom</span><span class="dot"></span></button>
+    </div>
+  </div>
+
+  <div class="rail-footer" style="position:relative;">
+    <div id="railStatusPopover" class="rail-status-popover" style="display:none;">
+      <div class="rail-popover-head">
+        <span>System &amp; Voice Controls</span>
+        <button class="chip-btn" style="padding:2px 6px;" onclick="toggleRailStatusPopover(false)">✕</button>
+      </div>
+      <button class="status-pill auto-on" id="autoFillModePill" onclick="toggleAutoMode()" title="Auto-fill forms automatically on load">
+        <span>Auto-Fill: ON</span>
+      </button>
+      <div style="display:flex;gap:5px;">
+        <button class="status-pill auto-on" id="ambientEyesPill" onclick="toggleAmbientEyes()" style="flex:1;" title="Jarvis continuously monitors every tab &amp; speaks feedback">Eyes: ON</button>
+        <button class="status-pill auto-on" id="jarvisVoicePill" onclick="toggleJarvisVoice()" style="flex:1;" title="Speak Jarvis monitoring feedback out loud">Voice: ON</button>
+      </div>
+      <button class="status-pill off" id="voiceLockPill" onclick="openVoiceEnrollmentCard()" title="Lock Jarvis Mic to YOUR voice only (click to enroll 3 samples)">
+        <span>Voice Lock: Unset</span>
+      </button>
+      <button class="status-pill" id="aiHealthPill" onclick="toggleRailStatusPopover(false);switchPage('settings')">
+        <span>Checking AI…</span>
+      </button>
+    </div>
+
+    <button class="rail-status-trigger" id="railStatusTrigger" onclick="toggleRailStatusPopover()" title="Open Auto-Fill, Eyes, Voice &amp; Local AI controls">
+      <span class="rail-status-dot" id="railStatusDot"></span>
+      <span id="railStatusSummary" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;">Checking AI…</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <button class="nav-tab" id="nav-settings" onclick="switchPage('settings')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+</aside>
+
+<!-- RIGHT SHELL -->
+<div class="workspace-shell">
+  <header class="topbar">
+    <div class="topbar-left" id="browserToolbar">
+      <button class="ghost-nav-btn" id="showRailBtn" onclick="toggleLeftRail()" title="Toggle Sidebar" style="display:none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="ghost-nav-btn" onclick="navAction('back')" title="Back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="ghost-nav-btn" onclick="navAction('forward')" title="Forward">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="ghost-nav-btn" onclick="navAction('reload')" title="Reload">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <input class="url-input" id="urlInput" placeholder="Enter job or portal URL and press Enter…" onkeydown="if(event.key==='Enter') navigateUrl(this.value)">
+    </div>
+
+    <div id="browserActions" style="display:flex;align-items:center;gap:6px;position:relative;">
+      <button class="icon-btn" onclick="openCommandPalette()" title="Open Quick Command Palette (Ctrl+K)" style="padding:5px 10px;font-size:11.5px;color:var(--text-secondary);">
+        <i data-lucide="command" style="width:13px;height:13px;"></i>
+        <span>Ctrl+K</span>
+      </button>
+      <button class="icon-btn" id="quickAutofillTopBtn" onclick="autofillAndCheckPage()" title="Scan &amp; autofill visible application form">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Autofill</span>
+      </button>
+      <button class="primary-btn" id="scanListBtn" onclick="scanAndSaveCurrentPage()" title="Scan &amp; save current portal page into Saved Jobs">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Scan Page</span>
+      </button>
+      <button class="ghost-nav-btn" id="moreToolsBtn" onclick="toggleMoreToolsMenu()" title="X-Ray, Mistakes, Gmail &amp; Diagnostics" style="width:auto;padding:0 8px;gap:4px;">
+        <span style="font-size:12.5px;">Tools</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="ghost-nav-btn" id="wideChatBtn" onclick="toggleWideChat()" title="Expand or restore Copilot width">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </button>
+      <div id="moreToolsPopover" class="tools-popover" style="display:none;">
+        <button class="icon-btn" id="downloadCommonTopBtn" onclick="toggleMoreToolsMenu(false);downloadCommonResumePdf()">Download Common Resume</button>
+        <button class="icon-btn" id="scanLiPostsTopBtn" onclick="toggleMoreToolsMenu(false);runLinkedInHiringPostsScan()">Find LinkedIn Hiring Posts</button>
+        <button class="icon-btn" id="draftDmAttachTopBtn" onclick="toggleMoreToolsMenu(false);runLinkedInDmAndAttach()">Fill Open DM + Attach CV</button>
+        <button class="icon-btn" id="scanAnyJdTopBtn" onclick="toggleMoreToolsMenu(false);switchSubtab('fit');analyzeActiveJob()">Check JD Fit (Scan Open JD)</button>
+        <button class="icon-btn" id="visualInspectTopBtn" onclick="toggleMoreToolsMenu(false);runVisualFormInspect()">Visual Form Check (AI Eyes)</button>
+        <button class="icon-btn" id="mistakeTopBtn" onclick="toggleMoreToolsMenu(false);checkFormBeforeSubmit()">Check Form Mistakes</button>
+        <button class="icon-btn" id="xrayTopBtn" onclick="toggleMoreToolsMenu(false);triggerCompanyXRay()">X-Ray Company</button>
+        <button class="icon-btn" id="gmailDraftTopBtn" onclick="toggleMoreToolsMenu(false);openGmailEmailFlow()">Draft Gmail Email</button>
+        <button class="icon-btn" id="findHiringTopBtn" onclick="toggleMoreToolsMenu(false);findHiringContacts()">Find Hiring Team</button>
+        <button class="icon-btn" id="sweepPortalsToggle" onclick="togglePortalAutoSweep()">Portals: ON</button>
+        <button class="icon-btn" id="domDebugBtn" onclick="toggleMoreToolsMenu(false);copyPortalDomDiagnostic()">Copy DOM Debug</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1-MINUTE ROTATING QUR'AN VERSE OF HOPE -->
+  <div class="quran-hope-bar" id="quranHopeBar" title="Rotates every minute to ground your heart in Hope, Rizq & Tawakkul">
+    <div class="quran-hope-main">
+      <span class="quran-ref-pill" id="quranRefLabel">Qur'an 94:5–6</span>
+      <span class="quran-arabic" id="quranArabicLabel">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</span>
+      <span class="quran-english" id="quranEnglishLabel">"For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease."</span>
+    </div>
+    <div class="quran-actions">
+      <button class="chip-btn" style="padding:2px 8px;font-size:11px;border-color:rgba(16,185,129,0.38);color:#a7f3d0;" onclick="reflectCurrentQuranVerse()" title="Discuss this Ayah &amp; get calm AI guidance">Reflect</button>
+      <button class="chip-btn" style="padding:2px 8px;font-size:11px;" onclick="advanceQuranVerse(true)" title="Show next Ayah of Hope">Next</button>
+    </div>
+  </div>
+
+  <main class="pages">
+
+    <!-- PAGE 1: PORTALS + ANTIGRAVITY AGENT CHAT -->
+    <section id="page-portals" class="page active">
+      <div class="browser-col">
+        <div class="jarvis-whisper-bar" id="jarvisWhisperBar" style="display:none;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+            <span class="tool-action-tag" style="margin:0;flex-shrink:0;" id="whisperBadge">JARVIS</span>
+            <span id="whisperText" style="font-size:11.5px;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button class="chip-btn" id="whisperActionBtn" onclick="runWhisperAction()">Act</button>
+            <button class="chip-btn" onclick="dismissWhisper()">✕</button>
+          </div>
+        </div>
+        <div class="webview-stack" id="webviewStack">
+          <webview id="wv-linkedin" class="portal-webview active" partition="persist:portals" src="https://www.linkedin.com/jobs/" allowpopups></webview>
+          <webview id="wv-naukrigulf" class="portal-webview" partition="persist:portals" data-src="https://www.naukrigulf.com/" allowpopups></webview>
+          <webview id="wv-indeed" class="portal-webview" partition="persist:portals" data-src="https://ae.indeed.com/" allowpopups></webview>
+          <webview id="wv-naukri" class="portal-webview" partition="persist:portals" data-src="https://www.naukri.com/nlogin/login" allowpopups></webview>
+          <webview id="wv-bayt" class="portal-webview" partition="persist:portals" data-src="https://www.bayt.com/en/uae/jobs/" allowpopups></webview>
+          <webview id="wv-gmail" class="portal-webview" partition="persist:portals" data-src="https://mail.google.com/mail/u/0/#inbox" allowpopups></webview>
+          <webview id="wv-custom" class="portal-webview" partition="persist:portals" data-src="https://mthawfeeq.com" allowpopups></webview>
+        </div>
+      </div>
+
+      <div class="split-resizer" id="splitResizer" title="Drag to resize Agent Chat width"></div>
+
+      <aside class="copilot-col">
+        <div class="copilot-subtabs">
+          <button class="subtab active" id="sub-jobs" onclick="switchSubtab('jobs')">1-by-1 Jobs</button>
+          <button class="subtab" id="sub-chat" onclick="switchSubtab('chat')">Chat</button>
+          <button class="subtab" id="sub-form" onclick="switchSubtab('form')">Form Q&amp;A</button>
+          <button class="subtab" id="sub-fit" onclick="switchSubtab('fit')">Match</button>
+        </div>
+
+        <!-- TAB 1: DEDICATED CLEAN 1-BY-1 JOBS WORKSPACE -->
+        <div id="subpanel-jobs" class="subpanel active" style="padding:0;gap:0;">
+          <div class="command-deck-top">
+            <div id="dailyGoalBar" class="daily-goal-bar">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;">
+                <span style="font-size:12.5px;color:var(--text-secondary);white-space:nowrap;"><strong id="dailyAppliedCount" style="color:var(--text-strong);">0/5 Applied</strong> &middot; <strong id="dailyOutreachCount" style="color:#8ab4f8;">0 HR</strong> <span id="dailyGoalStatus" style="font-size:12px;color:#34d399;margin-left:4px;">Ready</span></span>
+                <button class="ghost-filter-btn" id="toggleFilterBarBtn" onclick="toggleFilterDrawer()" title="Location, Freshness &amp; Keyword filter">UAE+Rem · 7d ▾</button>
+              </div>
+              <div class="goal-progress-track"><div class="goal-progress-fill" id="dailyGoalBarFill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="radar-scope-bar" id="radarScopeBar" style="display:none;">
+              <select class="studio-input modern-select" id="radarLocationSelect" onchange="onRadarFilterChange()" title="Filter search location" style="flex:1;min-width:118px;padding:3px 6px;font-size:11.5px;height:28px;">
+                <option value="uae_remote">All UAE + Remote</option>
+                <option value="uae_only">All UAE Only (7 Emirates)</option>
+                <option value="gcc_remote">GCC + Remote</option>
+                <option value="remote_only">EMEA / Global Remote</option>
+                <option value="custom">Custom City…</option>
+              </select>
+              <input class="studio-input" id="radarCustomCity" placeholder="City / Country" oninput="onRadarFilterChange()" style="display:none;width:92px;padding:3px 6px;font-size:11.5px;height:28px;">
+              <select class="studio-input modern-select" id="radarFreshnessSelect" onchange="onRadarFilterChange()" title="Posted date window" style="width:94px;padding:3px 6px;font-size:11.5px;height:28px;">
+                <option value="1">Last 24h</option>
+                <option value="3">Last 3 Days</option>
+                <option value="7" selected>Last 7 Days</option>
+                <option value="14">Last 14 Days</option>
+                <option value="0">Any Active</option>
+              </select>
+              <input class="studio-input" id="radarKeywordInput" placeholder="Keyword (e.g. React, AI)" oninput="onRadarFilterChange()" title="Optional role/tech filter across all portals" style="flex:1;min-width:100px;padding:3px 7px;font-size:11.5px;height:28px;">
+              <button class="primary-btn" onclick="scanAndSaveCurrentPage({ forceSearchLoad: true })" title="Apply these filters to open portal, search, and scan" style="padding:4px 10px;font-size:11.5px;height:28px;">Search</button>
+            </div>
+
+            <div id="guidedStepperBar" class="guided-stepper-bar">
+              <button class="step-pill ctrl-active" id="step-btn-0" onclick="runGuidedPlatformStage(0)">LinkedIn</button>
+              <button class="step-pill" id="step-btn-posts" onclick="runLinkedInHiringPostsScan()" title="Search LinkedIn Feed Posts for direct hiring calls across UAE">LI Posts</button>
+              <button class="step-pill" id="step-btn-1" onclick="runGuidedPlatformStage(1)">Naukrigulf</button>
+              <button class="step-pill" id="step-btn-2" onclick="runGuidedPlatformStage(2)">Bayt</button>
+              <button class="step-pill" id="step-btn-3" onclick="runGuidedPlatformStage(3)">Indeed</button>
+              <button class="step-pill" id="step-btn-4" onclick="runGuidedPlatformStage(4)">ATS</button>
+            </div>
+          </div>
+
+          <div id="activeMissionBanner" class="active-mission-banner" style="display:none;"></div>
+
+          <div class="jobs-feed" id="jobsFeed"></div>
+        </div>
+
+        <!-- TAB 2: UNIFIED AI COMPANION & ALL-TOOLS CHAT -->
+        <div id="subpanel-chat" class="subpanel" style="padding:0;gap:0;">
+          <div id="contextActionCard" class="context-action-card" style="display:none;"></div>
+          <div class="chat-feed" id="chatFeed"></div>
+
+          <div class="chat-composer" style="padding:8px 16px 14px;background:var(--panel);">
+            <div id="chatToolsDrawer" class="chat-tools-drawer">
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);scanAndSaveCurrentPage()">Scan This Page</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);runLinkedInHiringPostsScan()">LI Hiring Posts</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);triggerJobDiscovery('Find today companies to apply in UAE and Remote')">All Portals + ATS</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);switchSubtab('fit');analyzeActiveJob()">Check Open JD</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);runSmartAutofill({silentEmpty:false})">Autofill Form</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);checkFormBeforeSubmit()">Catch Mistakes</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);runVisualFormInspect()">Visual Check</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);runLinkedInDmAndAttach()">Fill DM + CV</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);runHrBlitzQueue()">HR Blitz</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);scanGmailRepliesIntoCrm({silent:false})">Gmail Replies</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);generateSolutionBriefForActive()">Solution Brief PDF</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);tailorActiveResumeFromPortal()">Tailor CV</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);downloadCommonResumePdf()">Common Resume PDF</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);switchPage('interview')">Mock Interview</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);switchPage('saved')">Saved Jobs</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);switchPage('digest')">Applied &amp; CRM</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);cleanFinishedChatItems()">Tidy Chat</button>
+              <button class="chip-btn" onclick="toggleChatToolsDrawer(false);clearAgentChat()">Reset History</button>
+            </div>
+            <div class="ag-composer-box">
+              <div class="ai-controls-row" id="aiControlBar" style="display:none;">
+                <button class="chip-btn" id="ctrl-length" onclick="cycleAiControl('length')">Length: Normal</button>
+                <button class="chip-btn" id="ctrl-tone" onclick="cycleAiControl('tone')">Tone: Technical</button>
+                <button class="chip-btn" id="ctrl-critic" onclick="cycleAiControl('criticMode')">Mode: Draft</button>
+                <button class="chip-btn" onclick="critiqueComposerDraft()">Critique Draft</button>
+              </div>
+              <textarea id="chatInput" placeholder="Ask about decisions, self-doubt, Allah's guidance — or Ctrl+K for any tool…" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendCopilotChat();}"></textarea>
+              <div class="ag-composer-bar">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;">
+                  <button class="chip-btn" id="chatToolsToggleBtn" onclick="toggleChatToolsDrawer()" title="All EdgeHire Tools" style="padding:3px 9px;font-size:11.5px;">+ Tools</button>
+                  <button class="chip-btn" onclick="askEmotionalGuidancePreset('doubt')" title="Calm emotional + Qur'anic encouragement for self-doubt" style="padding:3px 9px;font-size:11.5px;">Hope</button>
+                  <button class="chip-btn" onclick="askEmotionalGuidancePreset('decision')" title="Decision clarity + Istikhara guidance" style="padding:3px 9px;font-size:11.5px;">Decision</button>
+                  <button class="chip-btn" id="toggleAiControlsBtn" onclick="toggleAiControlsDrawer()" title="Tone &amp; Length" style="padding:3px 9px;font-size:11.5px;">Tone</button>
+                  <span class="ag-model-tag" id="composerModelTag" style="display:none;">qwen2.5:7b · Local RTX 4080</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                  <button class="chip-btn" id="micCmdBtn" onclick="toggleJarvisMic()" title="Voice command to Jarvis (Ctrl+Shift+J)" style="padding:3px 9px;font-size:11.5px;">Mic</button>
+                  <button class="send-circle" id="chatSendBtn" onclick="sendCopilotChat()" title="Send (Enter)">
+                    <i data-lucide="arrow-up" style="width:14px;height:14px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subpanel-form" class="subpanel">
+          <button class="primary-btn" id="smartAutofillBtn" onclick="runSmartAutofill({silentEmpty:false})">1-Click Smart Autofill Everything</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="icon-btn" onclick="scanPortalQuestions()" style="flex:1;">Scan Fields</button>
+            <button class="icon-btn" id="attachCvBtn" onclick="attachResumePdf()" style="flex:1;">Attach CV</button>
+            <button class="green-btn" id="fillFormBtn" onclick="fillApprovedAnswers()" style="flex:1;">Re-Fill</button>
+            <button class="icon-btn" id="visualFormBtn" onclick="runVisualFormInspect()" style="flex:1;" title="Capture screenshot & check visible errors using Vision AI">Visual Check</button>
+            <button class="icon-btn" id="checkMistakesBtn" onclick="checkFormBeforeSubmit()" style="flex:1;border-color:rgba(245,158,11,0.4);color:#fbbf24;">Catch Mistakes</button>
+          </div>
+          <div id="mistakeGuardBox"></div>
+          <div class="muted" style="font-size:11px;">Green border = filled, Amber = verify/consent. Run <strong>Catch Mistakes</strong> before Submit to verify CV filename, traps, and answer quality.</div>
+          <div id="formQuestionsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div id="subpanel-fit" class="subpanel">
+          <div style="display:flex;gap:6px;">
+            <button class="primary-btn" id="analyzeBtn" onclick="analyzeActiveJob()" style="flex:1;">Scan Open JD</button>
+            <button class="icon-btn" onclick="saveCurrentToTracker()">Save App</button>
+          </div>
+          <div id="fitResultCard" class="card">
+            <div class="muted">Open any job page and click <strong>Scan Open JD</strong>, or paste any JD below to check instantly if it suits you.</div>
+          </div>
+          <details class="card-details" open>
+            <summary>Scan Any Pasted JD (Email / WhatsApp / LinkedIn)</summary>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+              <input class="studio-input" id="pastedJdCompanyInput" placeholder="Company / Role title (optional)">
+              <textarea class="studio-textarea" id="pastedJdInput" rows="4" placeholder="Paste any full Job Description here to check Fit Score, Traps, ATS Match &amp; whether you should apply…"></textarea>
+              <button class="green-btn" id="scanPastedJdBtn" onclick="scanPastedJdFit()">Check Does This Suit Me? &rarr;</button>
+            </div>
+          </details>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:12.5px;">Hiring Manager Outreach</strong>
+              <div style="display:flex;gap:5px;">
+                <button class="green-btn" style="padding:4px 9px;font-size:11.5px;" onclick="runLinkedInDmAndAttach()">Fill Chat + Attach CV</button>
+                <button class="icon-btn" onclick="draftOutreachNote()">Draft DM</button>
+              </div>
+            </div>
+            <div class="field-block">
+              <label>Company / Contact</label>
+              <input id="outreachCompany" placeholder="Company name">
+              <input id="outreachContact" placeholder="Recruiter / Manager name (optional)">
+            </div>
+            <div class="field-block">
+              <label>LinkedIn Connect Note (&lt; 275 chars)</label>
+              <textarea id="outreachNoteBox" rows="3" placeholder="Drafted referral note…"></textarea>
+            </div>
+            <div class="field-block">
+              <label>Follow-Up Pitch</label>
+              <textarea id="outreachFollowUpBox" rows="4" placeholder="Longer follow-up message…"></textarea>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PAGE 2: RESUME STUDIO -->
+    <section id="page-resume" class="page">
+      <div class="studio-toolbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong style="font-size:13px;">Resume Studio</strong>
+          <span class="muted" id="activeResumeLabel" style="font-family:'JetBrains Mono',monospace;font-size:11px;">Active PDF: Loading…</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <select class="studio-input modern-select" id="resumeTemplateSelect" onchange="selectedResumeTemplate=this.value;localStorage.setItem('eh_resume_tpl',this.value);refreshResumePreviewNow();" style="width:140px;padding:5px 8px;" title="Choose ATS Resume layout template">
+            <option value="consulting">Consulting</option>
+            <option value="modern">Modern Tech</option>
+            <option value="compact">Compact</option>
+          </select>
+          <select class="studio-input modern-select" id="generatedPdfSelect" onchange="onSelectGeneratedPdf(this.value)" style="width:190px;padding:5px 8px;" title="Switch active resume PDF">
+            <option value="">Active PDF…</option>
+          </select>
+          <input class="studio-input" id="pdfFileNameInput" value="Mohamed_Thawfeeq_Resume" placeholder="PDF filename" style="width:170px;padding:5px 8px;">
+          <button class="icon-btn" id="tailorResumeBtn" onclick="tailorResumeToOpenJob()">Tailor to Open Job</button>
+          <button class="icon-btn" id="undoTailorBtn" onclick="undoResumeTailor()" style="display:none;">Undo Tailor</button>
+          <button class="icon-btn" onclick="saveStudioProfile(true)">Save &amp; Sync RAG</button>
+          <button class="green-btn" id="exportPdfBtn" onclick="exportAndActivateResumePdf()">Export PDF &amp; Use</button>
+          <button class="icon-btn" id="downloadCommonPdfBtn" onclick="downloadCommonResumePdf()" title="Download &amp; share clean master Mohamed_Thawfeeq_Resume.pdf">Download Common PDF</button>
+          <button class="icon-btn" onclick="openActivePdfInFolder()" title="Show generated PDF in Explorer">Folder</button>
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="studio-editor" id="studioEditor">
+          <div id="atsCoverageCard" class="card" style="display:none;"></div>
+          <div class="card">
+            <div class="section-label">1. Identity, Contact &amp; Preferences</div>
+            <div class="studio-grid-2">
+              <div class="field-block"><label>Full Name</label><input id="st-name"></div>
+              <div class="field-block"><label>Headline</label><input id="st-headline"></div>
+              <div class="field-block"><label>Location / Visa Line</label><input id="st-location"></div>
+              <div class="field-block"><label>Phone</label><input id="st-phone"></div>
+              <div class="field-block"><label>Email</label><input id="st-email"></div>
+              <div class="field-block"><label>LinkedIn URL</label><input id="st-linkedin"></div>
+              <div class="field-block"><label>GitHub URL</label><input id="st-github"></div>
+              <div class="field-block"><label>Portfolio URL</label><input id="st-portfolio"></div>
+              <div class="field-block"><label>Notice Period</label><input id="st-notice"></div>
+              <div class="field-block"><label>Expected Monthly AED</label><input id="st-salary"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-label">2. Professional Summary</div>
+            <textarea class="studio-textarea" id="st-summary" rows="4" oninput="scheduleResumePreview()"></textarea>
+          </div>
+
+          <div class="card">
+            <div class="studio-item-head">
+              <div class="section-label">3. Technical Skills</div>
+              <button class="icon-btn" onclick="addStudioSkillGroup()">+ Add Group</button>
+            </div>
+            <div id="st-skills-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="studio-item-head">
+              <div class="section-label">4. Professional Experience</div>
+              <button class="icon-btn" onclick="addStudioExperience()">+ Add Role</button>
+            </div>
+            <div id="st-exp-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="studio-item-head">
+              <div class="section-label">5. AI &amp; Software Projects</div>
+              <button class="icon-btn" onclick="addStudioProject()">+ Add Project</button>
+            </div>
+            <div id="st-proj-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="studio-item-head">
+              <div class="section-label">6. Education</div>
+              <button class="icon-btn" onclick="addStudioEducation()">+ Add Degree</button>
+            </div>
+            <div id="st-edu-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="studio-preview-pane">
+          <div class="preview-head">
+            <span>Single-Page A4 Auto-Fit Preview</span>
+            <button class="icon-btn" onclick="refreshResumePreviewNow()">Refresh Preview</button>
+          </div>
+          <div class="preview-sheet-wrap">
+            <iframe id="resumePreviewFrame" class="preview-iframe" title="ATS Resume Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3A: DEDICATED SAVED JOBS PAGE (ALL PORTALS) -->
+    <section id="page-saved" class="page scroll-page">
+      <div class="page-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:17px;">Saved Jobs Across All Portals (<span id="queueTotalCount">0</span>)</h2>
+            <p class="muted">Every job scanned &amp; saved from LinkedIn, Naukrigulf, Bayt, Indeed, and Direct ATS boards. Click any job row or <strong>Apply &rarr;</strong> to open and fill it 1-by-1.</p>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button class="icon-btn" id="verifyQueueJdsBtn" onclick="auditSavedQueueWithBrowser()" title="Verify live Naukrigulf / Bayt job pages to prune any hidden 30+ days stale or < AED 11k listings">Verify Full JDs</button>
+            <button class="green-btn" id="startNextQueueBtn" onclick="openNextQueuedJob()">Apply Next Best &rarr;</button>
+            <button class="icon-btn" onclick="loadSavedJobsPage()">Refresh</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input class="studio-input" id="savedJobsSearchInput" placeholder="Filter saved jobs by title, company, or skill…" oninput="loadSavedJobsPage()" style="flex:1;min-width:220px;max-width:340px;">
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              <button class="chip-btn" id="qFastSortBtn" onclick="toggleQueueFastSort()" title="Put Early Applicant, Fresh (<24h), and Easy Apply roles at top">Fast High-Odds: OFF</button>
+              <button class="chip-btn ctrl-active" id="qTierAllBtn" onclick="setQueueTierFilter('all')">All (Best + Stretch)</button>
+              <button class="chip-btn" id="qTierBestBtn" onclick="setQueueTierFilter('best')">Best Fit Only</button>
+              <button class="chip-btn" id="qClearBtn" onclick="clearQueuedJobs()" title="Clear saved queue (keeps Applied history safe)">Clear Queue</button>
+            </div>
+          </div>
+          <div id="queueStatusPills" class="quick-chips" style="margin-top:2px;"></div>
+          <div id="queuePortalPills" class="quick-chips" style="margin-top:2px;"></div>
+          <div id="jobsQueueList" class="saved-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3B: APPLIED TRACKER & HR CRM -->
+    <section id="page-digest" class="page scroll-page">
+      <div class="page-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:17px;">Application Track &amp; HR Outreach CRM</h2>
+            <p class="muted">Every submitted job, tailored PDF sent, HR contacted / not found status, and 3-day follow-ups.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button class="icon-btn" id="scanGmailCrmBtn" onclick="scanGmailRepliesIntoCrm()">Scan Gmail Replies</button>
+            <button class="primary-btn" id="hrBlitzBtn" onclick="runHrBlitzQueue()">HR Blitz (Top 10 Pending)</button>
+            <button class="icon-btn" onclick="loadCRM()">Refresh</button>
+          </div>
+        </div>
+
+        <div id="crmFunnelBar" class="crm-funnel-card"></div>
+        <div class="telemetry-grid" id="crmSummaryStrip"></div>
+        <div id="crmFollowUpBanner" class="context-action-card" style="display:none;margin:0;"></div>
+
+        <div class="grid-2">
+          <div class="card" id="crmChannelRoiCard"></div>
+          <div class="card" id="dubaiCompCalcCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">Dubai Salary &amp; Offer Benchmark</strong>
+              <span class="chip-btn" style="cursor:default;">0% Income Tax</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <div class="field-block" style="flex:1;min-width:120px;">
+                <label>Monthly Gross (AED)</label>
+                <input type="number" id="compAedInput" value="14000" step="500" oninput="updateDubaiCompCalc()">
+              </div>
+              <div class="field-block" style="flex:1;min-width:110px;">
+                <label>Monthly Hours (Consult)</label>
+                <input type="number" id="compHoursInput" value="160" step="10" oninput="updateDubaiCompCalc()">
+              </div>
+            </div>
+            <div id="compCalcOutput" class="muted" style="font-size:12.5px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;">Applications &amp; Submitted Q&amp;A</strong>
+            <div id="crmFilterPills" class="quick-chips"></div>
+          </div>
+          <div id="applicationsList" class="crm-cards-list"></div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:13px;">Quick Paste Links / Alerts</strong>
+          <textarea class="studio-textarea" id="digestInput" rows="2" placeholder="Paste job alert email text or URLs here…"></textarea>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="primary-btn" id="ingestBtn" onclick="ingestDailyDigest()">Parse &amp; Save Links</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3C: VOICE MOCK INTERVIEWER -->
+    <section id="page-interview" class="page scroll-page">
+      <div class="page-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:17px;">Voice Mock Interviewer</h2>
+            <p class="muted">Practice real spoken interviews for your upcoming calls &amp; top Dubai roles (Offline Whisper Mic + Adaptive Coaching).</p>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="chip-btn ctrl-active" id="mockVoiceToggleBtn" onclick="toggleMockInterviewerVoice()">AI Voice: ON</button>
+            <button class="icon-btn" onclick="loadMockInterviewPage()">Refresh Targets</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+            <div class="field-block" style="flex:1.6;min-width:220px;">
+              <label>Target Company &amp; Role</label>
+              <select id="interviewTargetSelect" class="modern-select" onchange="onMockTargetSelectChange()"></select>
+            </div>
+            <div class="field-block" style="flex:1;min-width:170px;">
+              <label>Interviewer Round / Persona</label>
+              <select id="interviewModeSelect" class="modern-select">
+                <option value="cto">CTO / Systems Architecture</option>
+                <option value="behavioral">Hiring Manager / Behavioral (STAR)</option>
+                <option value="negotiation">UAE Comp &amp; Offer Close</option>
+              </select>
+            </div>
+            <button class="primary-btn" id="startMockBtn" onclick="startMockInterview()" style="height:34px;">Start Mock Interview</button>
+          </div>
+          <textarea class="studio-textarea" id="mockCustomJdInput" rows="2" placeholder="Selected role JD context appears here automatically — or paste custom interview notes…" style="margin-top:4px;"></textarea>
+        </div>
+
+        <div class="card" id="mockQuestionStage" style="display:none;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="score-badge" id="mockTopicBadge">Round 1</span>
+            <button class="chip-btn" onclick="replayCurrentMockQuestion()">Replay Question Audio</button>
+          </div>
+          <div id="mockCurrentQuestionText" style="font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.45;"></div>
+          <div id="mockCurrentTip" class="muted" style="font-size:12px;"></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--border);">
+            <button class="green-btn" id="mockMicBtn" onclick="toggleMockMicAnswer()">Speak Answer (Whisper Mic)</button>
+            <span class="muted" id="mockMicStatus" style="font-size:12px;">Click to speak out loud (auto-stops on pause, or click again to grade).</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <textarea class="studio-textarea" id="mockTextAnswerInput" rows="2" placeholder="Or type/edit your answer here…" style="flex:1;"></textarea>
+            <button class="icon-btn" id="mockSubmitTextBtn" onclick="submitMockAnswerText()">Grade Answer &rarr;</button>
+          </div>
+        </div>
+
+        <div id="mockFeedbackFeed" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: RAG VECTORS -->
+    <section id="page-rag" class="page scroll-page">
+      <div class="page-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2 style="font-size:17px;">Local Vector RAG Store</h2>
+            <p class="muted">All resume sections embedded locally into 768-d vectors via <code>nomic-embed-text</code>.</p>
+          </div>
+          <button class="primary-btn" id="syncRagBtn" onclick="rebuildRagVectors()">Rebuild RAG Vectors</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <strong style="font-size:13px;">Embedded Vector Chunks (<span id="ragCountLabel">0</span>)</strong>
+            <div id="ragChunksList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">Raw Profile JSON (Advanced)</strong>
+            <textarea class="studio-textarea" id="profileJsonEditor" rows="22" style="font-family:'JetBrains Mono',monospace;font-size:11px;"></textarea>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="green-btn" onclick="saveProfileJson()">Save Raw JSON &amp; Re-Embed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: AI ENGINE -->
+    <section id="page-settings" class="page scroll-page">
+      <div class="page-wrap">
+        <div>
+          <h2 style="font-size:17px;">Local AI Engine &amp; 3-Layer Circuit Breaker</h2>
+          <p class="muted">Offline GPU inference on RTX 4080 via Ollama at $0 cost, with optional Gemini backup.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <strong style="font-size:13.5px;">Ollama Runtime Status</strong>
+            <div id="engineDetailsBox" class="muted">Checking…</div>
+            <div class="field-block">
+              <label>Active Chat LLM</label>
+              <select id="modelSelect" onchange="selectedModel=this.value;localStorage.setItem('eh_model',this.value);"></select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+              <button class="icon-btn" onclick="refreshAiHealth()">Re-check Ollama Health</button>
+              <button class="chip-btn" id="pullVisionBtn" onclick="pullOllamaModelFromUi('qwen2.5vl:7b')">Pull Vision Eyes (qwen2.5vl:7b)</button>
+              <button class="chip-btn" id="pull14bBtn" onclick="pullOllamaModelFromUi('qwen2.5:14b')">Pull Pro Writer (qwen2.5:14b)</button>
+            </div>
+            <div id="ollamaPullStatus" class="muted" style="font-size:11.5px;min-height:16px;"></div>
+          </div>
+
+          <div class="card">
+            <strong style="font-size:13.5px;">Optional Cloud Fallback (Gemini)</strong>
+            <p class="muted">Leave blank for 100% offline inference.</p>
+            <div class="field-block">
+              <label>Gemini API Key (Optional)</label>
+              <input type="password" id="geminiKeyInput" placeholder="AIza...">
+            </div>
+            <div class="field-block">
+              <label>Routing Strategy</label>
+              <select id="routingPrefSelect" onchange="preferCloud=(this.value==='cloud');localStorage.setItem('eh_route',this.value);">
+                <option value="local">Local-First (RTX 4080 Primary + Circuit Breaker Backup)</option>
+                <option value="cloud">Cloud-First (Gemini Primary + Local Ollama Fallback)</option>
+              </select>
+            </div>
+            <button class="primary-btn" onclick="saveCloudSettings()">Save Routing Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13.5px;">Live AI &amp; RAG Observability</strong>
+            <button class="icon-btn" onclick="refreshTelemetry()">Refresh Telemetry</button>
+          </div>
+          <div class="telemetry-grid" id="telemetryGrid">
+            <div class="stat-tile"><div class="stat-label">Generation Speed</div><div class="stat-val" id="tel-tok">—</div></div>
+            <div class="stat-tile"><div class="stat-label">RAG Vector Latency</div><div class="stat-val" id="tel-rag">—</div></div>
+            <div class="stat-tile"><div class="stat-label">3-Layer Breaker</div><div class="stat-val" id="tel-breaker">CLOSED</div></div>
+            <div class="stat-tile"><div class="stat-label">Local / Cloud Calls</div><div class="stat-val" id="tel-calls">0 / 0</div></div>
+            <div class="stat-tile"><div class="stat-label">Tavily Guardrail</div><div class="stat-val" id="tel-tavily">0/30d · 0/950m</div></div>
+            <div class="stat-tile"><div class="stat-label">RAG / Active Model</div><div class="stat-val" id="tel-rag-model">bge-m3 · qwen2.5</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13.5px;">Custom ATS Watchlist (Optional Target Companies)</strong>
+            <button class="icon-btn" onclick="saveCustomBoards()">Save Watchlist</button>
+          </div>
+          <p class="muted">Add extra company career boards (1 per line) using <code>ashby:slug</code>, <code>greenhouse:slug</code>, <code>workable:slug</code>, or <code>lever:slug</code>. EdgeHire already scans verified UAE &amp; AI boards (Ziina, Tamara, Careem, Invygo, OKX, Binance, Deliveroo, UptimeAI, Cohere, etc.).</p>
+          <textarea class="studio-textarea" id="customBoardsInput" rows="3" placeholder="e.g.&#10;greenhouse:careem&#10;workable:invygo&#10;lever:examplecompany"></textarea>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13.5px;">Telegram Mobile Alerts (Optional)</strong>
+            <button class="icon-btn" onclick="saveAndTestTelegramAlert()">Save &amp; Test Ping</button>
+          </div>
+          <p class="muted">Receive mobile alerts when Gmail catches an interview invite or you find urgent UAE roles. Create a bot via <code>@BotFather</code> and paste your Chat ID.</p>
+          <div class="studio-grid-2">
+            <div class="field-block"><label>Telegram Bot Token</label><input type="password" id="telegramBotTokenInput" placeholder="123456:ABC-DEF..."></div>
+            <div class="field-block"><label>Telegram Chat ID</label><input id="telegramChatIdInput" placeholder="e.g. 987654321"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13.5px;">Offline Whisper Mic &amp; Owner Voiceprint Lock</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="primary-btn" onclick="switchPage('portals');openVoiceEnrollmentCard()">Enroll My Voice (3 Samples)</button>
+              <button class="icon-btn" onclick="clearOwnerVoiceprint()">Reset Lock</button>
+            </div>
+          </div>
+          <div id="voiceLockSettingsStatus" class="muted">Checking Whisper &amp; Voiceprint status…</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CTRL+K COMMAND PALETTE -->
+<div class="cmd-backdrop" id="cmdPaletteBackdrop" onclick="if(event.target===this) closeCommandPalette()">
+  <div class="cmd-modal">
+    <div class="cmd-input-row">
+      <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted);flex-shrink:0;"></i>
+      <input id="cmdPaletteInput" placeholder="Type a command, portal, or AI guidance topic… (Esc to close)" oninput="renderCommandPaletteList()" onkeydown="handleCommandPaletteKey(event)">
+      <span class="cmd-item-sub">Ctrl+K</span>
+    </div>
+    <div class="cmd-list" id="cmdPaletteList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+<script type="module">
+  import autoAnimate from '../../node_modules/@formkit/auto-animate/index.min.js';
+  window.autoAnimate = autoAnimate;
+  window.addEventListener('DOMContentLoaded', () => {
+    ['chatFeed', 'jobsFeed', 'jobsQueueList', 'applicationsList', 'mockFeedbackFeed'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && typeof autoAnimate === 'function') autoAnimate(el, { duration: 180 });
+    });
+  });
+</script>
+<script src="./markdownLite.js"></script>
+<script src="./autofillEngine.js"></script>
+<script src="./portalBridge.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

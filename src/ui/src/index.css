@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #05070e;
+  --rail: #090e1c;
+  --panel: #0b101e;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-elevated: #131a2e;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+  --text: #e2e8f0;
+  --text-strong: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #5b8cff;
+  --accent-hover: #4275f5;
+  --copilot-width: 470px;
+}
+
+body {
+  display: block !important;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(16, 185, 129, 0.10), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 85% -10%, rgba(91, 140, 255, 0.14), transparent 65%),
+    #05070e !important;
+}
+
+/* Slim Arc Dock */
+.left-rail.arc-dock {
+  width: 62px !important;
+  min-width: 62px !important;
+  background: rgba(9, 14, 28, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  overflow: visible !important;
+  z-index: 85 !important;
+}
+.left-rail.arc-dock.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.arc-portal-btn {
+  width: 42px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border-radius: 12px !important;
+  position: relative;
+  border: 1px solid transparent !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+.arc-portal-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+.arc-portal-btn.active {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.25), rgba(16, 185, 129, 0.18)) !important;
+  border-color: rgba(91, 140, 255, 0.5) !important;
+  box-shadow: 0 6px 18px -6px rgba(91, 140, 255, 0.55) !important;
+}
+.arc-portal-btn .dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+}
+
+/* Top Pill Navigation */
+.top-nav-pill {
+  width: auto !important;
+  padding: 5px 11px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  gap: 6px !important;
+  white-space: nowrap;
+}
+.top-nav-pill.active {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.28), rgba(79, 70, 229, 0.24)) !important;
+  border-color: rgba(91, 140, 255, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -4px rgba(91, 140, 255, 0.5) !important;
+}
+
+.workspace-shell {
+  background: transparent !important;
+}
+
+/* Floating Rounded Browser + Frosted Copilot */
+.browser-col {
+  border-radius: 18px !important;
+}
+.copilot-col {
+  border-radius: 18px !important;
+  background: rgba(11, 16, 30, 0.90) !important;
+  backdrop-filter: blur(22px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.copilot-subtabs .subtab {
+  border-bottom: none !important;
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+}
+.copilot-subtabs .subtab.active {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.24), rgba(56, 189, 248, 0.16)) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(91, 140, 255, 0.35) !important;
+  box-shadow: 0 4px 14px -4px rgba(91, 140, 255, 0.45);
+}
+
+/* Elevated Brand-New Cards */
+.card, .job-card, .crm-card, .saved-card, .stat-tile {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.02)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.job-card:hover, .saved-card:hover, .crm-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(91, 140, 255, 0.32) !important;
+  background: linear-gradient(180deg, rgba(91, 140, 255, 0.06), rgba(255, 255, 255, 0.03)) !important;
+}
+
+/* Luminous Chat Bubbles + Composer */
+.chat-msg.user {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.22), rgba(79, 70, 229, 0.14)) !important;
+  border: 1px solid rgba(91, 140, 255, 0.32) !important;
+  border-radius: 18px 18px 4px 18px !important;
+  padding: 10px 14px !important;
+}
+
+.chat-msg.assistant {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-left: 2px solid rgba(91, 140, 255, 0.55) !important;
+  border-radius: 16px !important;
+  padding: 12px 15px !important;
+}
+
+.ag-composer-box {
+  background: rgba(15, 21, 38, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.ag-composer-box:focus-within {
+  border-color: rgba(91, 140, 255, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.16), 0 18px 42px -12px rgba(0, 0, 0, 0.72) !important;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #5b8cff, #4361ee) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 6px 20px -4px rgba(91, 140, 255, 0.5) !important;
+}
+.green-btn {
+  border-radius: 11px !important;
+}
+.icon-btn, .chip-btn, .ghost-nav-btn {
+  border-radius: 10px !important;
+}
+
+/* Crisp opaque Toast (works on white sites too) */
+.toast {
+  background: rgba(11, 15, 28, 0.97) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(91, 140, 255, 0.55) !important;
+  color: #f8fafc !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
+
+/* Dark native dropdowns & strict popup z-index layers */
+select, select option, .modern-select option, .skip-select option {
+  background-color: #0e1424 !important;
+  color: #f8fafc !important;
+}
+
+.browser-col {
+  isolation: isolate;
+  z-index: 1;
+}
+
+.tools-popover, .rail-status-popover {
+  z-index: 999 !important;
+  background: #0b1020 !important;
+}
+
+header, .copilot-col {
+  overflow: visible !important;
+}
+
+.chat-tools-drawer {
+  z-index: 120 !important;
+  background: #0b1020 !important;
+}
+
+[cmdk-overlay], [data-radix-portal] {
+  z-index: 9999 !important;
+  position: fixed;
+}
+
+[cmdk-root] { width: 100%; outline: none; }
+[cmdk-item][data-selected="true"] {
+  background: rgba(91, 140, 255, 0.16);
+  border-color: rgba(91, 140, 255, 0.35);
+}

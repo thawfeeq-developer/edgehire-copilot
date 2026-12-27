@@ -1,0 +1,88 @@
+{
+  "name": "Alex Morgan",
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "headline": "Forward-Deployed Engineer | AI Solutions Architect",
+  "location": "Dubai, UAE (Resident • Immediate Joiner)",
+  "country": "United Arab Emirates",
+  "city": "Dubai",
+  "email": "alex.morgan@example.com",
+  "phone": "+971 50 000 0000",
+  "resumePath": "",
+  "links": {
+    "github": "https://github.com/example",
+    "linkedin": "https://www.linkedin.com/in/example",
+    "portfolio": "https://example.com"
+  },
+  "preferences": {
+    "targetRoles": [
+      "Forward-Deployed Engineer",
+      "AI Solutions Engineer",
+      "Implementation Engineer",
+      "Solutions Architect"
+    ],
+    "locations": ["Dubai, UAE", "Remote"],
+    "expectedSalaryMonthly": "14000",
+    "expectedSalaryAnnual": "168000",
+    "noticePeriod": "Immediate (0 days)",
+    "yearsOfExperience": "3"
+  },
+  "summary": "Solutions-focused engineer with production experience deploying multi-platform enterprise systems, LLM routing pipelines, RAG architectures, and offline-first mobile/web platforms.",
+  "skillGroups": [
+    {
+      "category": "AI & AgentOps Engineering",
+      "items": "Enterprise RAG, Vector Embeddings, Multi-Model Routing, 3-Layer Circuit Breakers"
+    },
+    {
+      "category": "Languages & Backend",
+      "items": "Python, FastAPI, TypeScript, Node.js, REST APIs, PostgreSQL, Redis, Docker"
+    }
+  ],
+  "skills": [
+    "Python",
+    "FastAPI",
+    "Node.js",
+    "TypeScript",
+    "React",
+    "React Native",
+    "RAG",
+    "Ollama",
+    "ChromaDB",
+    "PostgreSQL",
+    "Redis",
+    "Docker"
+  ],
+  "experience": [
+    {
+      "company": "Enterprise Logistics Corp",
+      "role": "Solutions Architect & Full-Stack Engineer",
+      "period": "2024 – 2026",
+      "startDate": "2024-04",
+      "endDate": "2026-11",
+      "location": "Manama, Bahrain",
+      "summary": "Architected 5 interconnected operations platforms handling 12,000+ monthly transactions at 99.9% uptime.",
+      "highlights": [
+        "Architected 5 interconnected operations platforms handling 12,000+ monthly transactions at 99.9% uptime.",
+        "Built 80/20 multi-model routing with Redis semantic caching reducing API token spend by 65%.",
+        "Implemented 3-layer agentic circuit breakers (5-hop cap, 12s timeout, 1.2s fallback)."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Privacy-First Local AI Copilot",
+      "stack": "Electron, Node.js, Ollama, Vector RAG",
+      "description": "Local desktop workspace integrating multi-portal workflow tooling and vector-grounded form drafting."
+    }
+  ],
+  "education": [
+    {
+      "school": "Example Institute of Technology",
+      "degree": "Bachelor of Technology (B.Tech.)",
+      "faculty": "Artificial Intelligence & Data Science",
+      "period": "2020 – 2024",
+      "startDate": "2020-08",
+      "endDate": "2024-05"
+    }
+  ]
+}
