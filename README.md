@@ -4,6 +4,13 @@
 
 ---
 
+## Demo Videos
+
+- **Full Architecture Walkthrough (78s, 1080p + Music, PII Redacted):** [`demo/EdgeHire_How_It_Works_v2_Music.mp4`](demo/EdgeHire_How_It_Works_v2_Music.mp4)
+- **Product Launch Reel (1080p + Music):** [`demo/EdgeHire_Copilot_Launch_With_Music.mp4`](demo/EdgeHire_Copilot_Launch_With_Music.mp4)
+
+---
+
 ## Core Capabilities
 
 - **Autonomy Dial (`Co-Pilot` · `Auto-Prep` · `Delegate`):** Control how much freedom the agent gets — from suggesting actions to autonomously scanning, auditing, tailoring PDFs, and pre-filling forms while **always** pausing before irreversible external Submit/Send clicks.

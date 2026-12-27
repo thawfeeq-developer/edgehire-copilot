@@ -19,6 +19,7 @@ data/*
 !data/profile.example.json
 data/generated/
 data/lancedb/
+promo-video/public/screenshots/
 
 # OS / editor noise
 .DS_Store
